@@ -1,0 +1,162 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Generate_CustomerOperationsReport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Process configuration dictionary." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property sap2010:Annotation.AnnotationText="Customer record." Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
+    <x:Property sap2010:Annotation.AnnotationText="Values captured while processing the customer." Name="in_TransactionResult" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property sap2010:Annotation.AnnotationText="Path of the generated customer report." Name="out_ReportFilePath" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Generate_CustomerOperationsReport_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Generate Customer Operations Report (EUR)" sap2010:Annotation.AnnotationText="User story 7: report of the operations just performed, with amounts converted to EUR.">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Operations" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Info" />
+    </Sequence.Variables>
+    <Assign DisplayName="Assign dt_Operations">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[dt_Operations]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[New DataTable("Operations")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <InvokeMethod DisplayName="Add operation columns" MethodName="AddRange">
+      <InvokeMethod.TargetObject>
+        <InArgument x:TypeArguments="sd:DataColumnCollection">[dt_Operations.Columns]</InArgument>
+      </InvokeMethod.TargetObject>
+      <InArgument x:TypeArguments="sd:DataColumn[]">[(New String() {"Seq", "Timestamp", "Operation", "Reference", "AmountUSD", "AmountEUR", "Status", "Remarks"}).Select(Function(c) New DataColumn(c, GetType(String))).ToArray]</InArgument>
+    </InvokeMethod>
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {1, Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &quot;Customer registration&quot;, in_TransactionItem(&quot;Username&quot;).ToString.Trim, &quot;&quot;, &quot;&quot;, If(in_TransactionResult.ContainsKey(&quot;RegistrationStatus&quot;), in_TransactionResult(&quot;RegistrationStatus&quot;), String.Empty), &quot;&quot;}]" DataTable="[dt_Operations]" DisplayName="Add Data Row (operation 1)" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {2, Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &quot;Open new &quot; + in_TransactionItem(&quot;Account Type&quot;).ToString.Trim.ToUpper + &quot; account&quot;, If(in_TransactionResult.ContainsKey(&quot;NewAccountNumber&quot;), in_TransactionResult(&quot;NewAccountNumber&quot;), String.Empty), If(in_TransactionResult.ContainsKey(&quot;OpeningBalanceUSD&quot;), in_TransactionResult(&quot;OpeningBalanceUSD&quot;), String.Empty), If(in_TransactionResult.ContainsKey(&quot;OpeningBalanceEUR&quot;), in_TransactionResult(&quot;OpeningBalanceEUR&quot;), String.Empty), &quot;Completed&quot;, &quot;Opening deposit transferred from account &quot; + If(in_TransactionResult.ContainsKey(&quot;FundingAccount&quot;), in_TransactionResult(&quot;FundingAccount&quot;), String.Empty)}]" DataTable="[dt_Operations]" DisplayName="Add Data Row (operation 2)" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {3, Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &quot;Loan request&quot;, If(If(in_TransactionResult.ContainsKey(&quot;LoanAccountNumber&quot;), in_TransactionResult(&quot;LoanAccountNumber&quot;), String.Empty) = String.Empty, &quot;-&quot;, If(in_TransactionResult.ContainsKey(&quot;LoanAccountNumber&quot;), in_TransactionResult(&quot;LoanAccountNumber&quot;), String.Empty)), If(in_TransactionResult.ContainsKey(&quot;LoanAmountUSD&quot;), in_TransactionResult(&quot;LoanAmountUSD&quot;), String.Empty), If(in_TransactionResult.ContainsKey(&quot;LoanAmountEUR&quot;), in_TransactionResult(&quot;LoanAmountEUR&quot;), String.Empty), If(in_TransactionResult.ContainsKey(&quot;LoanStatus&quot;), in_TransactionResult(&quot;LoanStatus&quot;), String.Empty), If(in_TransactionResult.ContainsKey(&quot;LoanRemarks&quot;), in_TransactionResult(&quot;LoanRemarks&quot;), String.Empty)}]" DataTable="[dt_Operations]" DisplayName="Add Data Row (operation 3)" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {4, Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &quot;Loan down payment (&quot; + in_Config(&quot;DownPaymentPercent&quot;).ToString + &quot;% of initial deposit)&quot;, If(in_TransactionResult.ContainsKey(&quot;NewAccountNumber&quot;), in_TransactionResult(&quot;NewAccountNumber&quot;), String.Empty), If(in_TransactionResult.ContainsKey(&quot;DownPaymentUSD&quot;), in_TransactionResult(&quot;DownPaymentUSD&quot;), String.Empty), If(in_TransactionResult.ContainsKey(&quot;DownPaymentEUR&quot;), in_TransactionResult(&quot;DownPaymentEUR&quot;), String.Empty), If(If(in_TransactionResult.ContainsKey(&quot;LoanStatus&quot;), in_TransactionResult(&quot;LoanStatus&quot;), String.Empty).Equals(in_Config(&quot;Text_LoanApproved&quot;).ToString, StringComparison.OrdinalIgnoreCase), &quot;Debited&quot;, &quot;Not debited&quot;), &quot;Paid from the newly opened account&quot;}]" DataTable="[dt_Operations]" DisplayName="Add Data Row (operation 4)" />
+    <Assign DisplayName="Assign dt_Info">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[dt_Info]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[New DataTable("Customer")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <InvokeMethod DisplayName="Add info columns" MethodName="AddRange">
+      <InvokeMethod.TargetObject>
+        <InArgument x:TypeArguments="sd:DataColumnCollection">[dt_Info.Columns]</InArgument>
+      </InvokeMethod.TargetObject>
+      <InArgument x:TypeArguments="sd:DataColumn[]">[{New DataColumn("Field", GetType(String)), New DataColumn("Value", GetType(String))}]</InArgument>
+    </InvokeMethod>
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Customer&quot;, in_TransactionItem(&quot;First Name&quot;).ToString.Trim + &quot; &quot; + in_TransactionItem(&quot;Last Name&quot;).ToString.Trim}]" DataTable="[dt_Info]" DisplayName="Add Data Row (Customer)" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Username&quot;, in_TransactionItem(&quot;Username&quot;).ToString.Trim}]" DataTable="[dt_Info]" DisplayName="Add Data Row (Username)" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Report currency&quot;, &quot;EUR&quot;}]" DataTable="[dt_Info]" DisplayName="Add Data Row (Report currency)" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;USD to EUR rate&quot;, CDec(in_Config(&quot;Runtime_UsdToEurRate&quot;)).ToString(CultureInfo.InvariantCulture)}]" DataTable="[dt_Info]" DisplayName="Add Data Row (USD to EUR rate)" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Rate source&quot;, in_Config(&quot;Runtime_FxRateSource&quot;).ToString}]" DataTable="[dt_Info]" DisplayName="Add Data Row (Rate source)" />
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&quot;Generated on&quot;, Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)}]" DataTable="[dt_Info]" DisplayName="Add Data Row (Generated on)" />
+    <Assign DisplayName="Assign out_ReportFilePath">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_ReportFilePath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("Runtime_RunOutputFolder").ToString, "Customers", in_TransactionItem("Username").ToString.Trim + "_Operations_EUR.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:WriteRange AddHeaders="True" DataTable="[dt_Info]" DisplayName="Write Range (Customer sheet)" SheetName="[&quot;Customer&quot;]" StartingCell="A1" WorkbookPath="[out_ReportFilePath]" />
+    <ui:WriteRange AddHeaders="True" DataTable="[dt_Operations]" DisplayName="Write Range (Operations sheet)" SheetName="[&quot;Operations&quot;]" StartingCell="A1" WorkbookPath="[out_ReportFilePath]" />
+    <ui:LogMessage DisplayName="Log Message (Customer report)" Level="Info" Message="[&quot;Customer operations report (EUR) created: &quot; + Path.GetFileName(out_ReportFilePath)]" />
+  </Sequence>
+</Activity>

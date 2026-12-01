@@ -1,0 +1,6 @@
+{
+  "Name": "ParaBank_CustomerLoan_REF",
+  "ProjectType": "Process",
+  "Description": "ParaBank - customer registration, account opening, loan request and EUR reporting (REFramework).",
+  "MainFile": "Main.xaml"
+}

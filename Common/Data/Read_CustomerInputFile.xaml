@@ -1,0 +1,257 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Read_CustomerInputFile" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Full path of the input file (.csv or .xlsx)." Name="in_FilePath" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Sheet name when the input is an Excel workbook." Name="in_SheetName" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Comma separated list of columns that must exist." Name="in_RequiredColumns" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Normalised customer table." Name="out_dt_Customers" Type="OutArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Read_CustomerInputFile_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Read Customer Input File" sap2010:Annotation.AnnotationText="Reads the customer profile file (.csv or .xlsx) and returns a clean table:&#xA;- blank/unnamed columns removed&#xA;- header names trimmed&#xA;- empty rows removed&#xA;- mandatory columns verified (schema check).">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Raw" />
+      <Variable x:TypeArguments="s:String[]" Name="HeaderColumnNames" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="MissingColumns" />
+    </Sequence.Variables>
+    <If Condition="[Not File.Exists(in_FilePath)]" DisplayName="If input file does not exist">
+      <If.Then>
+        <Sequence DisplayName="Then">
+          <Throw DisplayName="Throw FileNotFound" Exception="[New FileNotFoundException(&quot;Customer input file not found: &quot; + in_FilePath)]" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[Path.GetExtension(in_FilePath).Equals(&quot;.csv&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If input is CSV" sap2010:Annotation.AnnotationText="Raw read without headers: the source file contains blank/duplicate header cells which would break a header-based read.">
+      <If.Then>
+        <Sequence DisplayName="Parse CSV (quote aware)" sap2010:Annotation.AnnotationText="Activity-free CSV parsing (RFC-4180 style quoted fields such as &quot;May 20, 1950&quot;).&#xA;Avoids the CsvHelper version conflict between the Excel pack's Read CSV and newer Robot hosts.">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="s:String[]" Name="CsvLines" />
+            <Variable x:TypeArguments="x:String" Name="CsvSplitPattern" />
+            <Variable x:TypeArguments="x:Int32" Name="ColumnCount" />
+          </Sequence.Variables>
+          <Assign DisplayName="Assign CsvLines (non-empty lines)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="s:String[]">[CsvLines]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="s:String[]">[File.ReadAllLines(in_FilePath).Where(Function(l) Not String.IsNullOrWhiteSpace(l)).ToArray]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign CsvSplitPattern (comma outside quotes)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[CsvSplitPattern]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[",(?=(?:[^""]*""[^""]*"")*[^""]*$)"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign ColumnCount (from header line)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[ColumnCount]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[Regex.Split(CsvLines(0), CsvSplitPattern).Length]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign dt_Raw (new)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataTable">[dt_Raw]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataTable">[New DataTable]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <InvokeMethod DisplayName="Add generic columns" MethodName="AddRange">
+            <InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="sd:DataColumnCollection">[dt_Raw.Columns]</InArgument>
+            </InvokeMethod.TargetObject>
+            <InArgument x:TypeArguments="sd:DataColumn[]">[Enumerable.Range(1, ColumnCount).Select(Function(i) New DataColumn("Column" + i.ToString, GetType(String))).ToArray]</InArgument>
+          </InvokeMethod>
+          <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each CSV line" Values="[CsvLines]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:String" Name="CsvLine" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Body">
+                  <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[Regex.Split(CsvLine, CsvSplitPattern).Select(Function(f) f.Trim.Trim(&quot;&quot;&quot;&quot;c).Replace(&quot;&quot;&quot;&quot;&quot;&quot;, &quot;&quot;&quot;&quot;)).Take(ColumnCount).Cast(Of Object).ToArray]" DataTable="[dt_Raw]" DisplayName="Add Data Row (CSV line)" />
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <ui:ReadRange Range="{x:Null}" AddHeaders="False" DataTable="[dt_Raw]" DisplayName="Read Range (raw, no headers)" SheetName="[in_SheetName]" WorkbookPath="[in_FilePath]" />
+      </If.Else>
+    </If>
+    <If Condition="[dt_Raw.Rows.Count &lt; 2]" DisplayName="If file has no data rows">
+      <If.Then>
+        <Sequence DisplayName="Then">
+          <Throw DisplayName="Throw (empty file)" Exception="[New Exception(&quot;Customer input file contains no data rows: &quot; + in_FilePath)]" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <Assign DisplayName="Assign HeaderColumnNames (columns with a header)">
+      <Assign.To>
+        <OutArgument x:TypeArguments="s:String[]">[HeaderColumnNames]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="s:String[]">[Enumerable.Range(0, dt_Raw.Columns.Count).Where(Function(i) Not String.IsNullOrWhiteSpace(dt_Raw.Rows(0)(i).ToString)).Select(Function(i) dt_Raw.Columns(i).ColumnName).ToArray]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign out_dt_Customers (drop blank columns)">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[out_dt_Customers]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[dt_Raw.DefaultView.ToTable(False, HeaderColumnNames)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEach x:TypeArguments="x:Int32" CurrentIndex="{x:Null}" DisplayName="For Each column - apply header names" Values="[Enumerable.Range(0, out_dt_Customers.Columns.Count)]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:Int32">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Int32" Name="ColumnIndex" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body">
+            <Assign DisplayName="Rename column from header row">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[out_dt_Customers.Columns(ColumnIndex).ColumnName]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[out_dt_Customers.Rows(0)(ColumnIndex).ToString.Trim]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <InvokeMethod DisplayName="Remove header row" MethodName="RemoveAt">
+      <InvokeMethod.TargetObject>
+        <InArgument x:TypeArguments="sd:DataRowCollection">[out_dt_Customers.Rows]</InArgument>
+      </InvokeMethod.TargetObject>
+      <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+    </InvokeMethod>
+    <Assign DisplayName="Assign out_dt_Customers (drop empty rows)">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[out_dt_Customers]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[If(out_dt_Customers.AsEnumerable.Any(Function(r) r.ItemArray.Any(Function(v) Not String.IsNullOrWhiteSpace(v.ToString))), out_dt_Customers.AsEnumerable.Where(Function(r) r.ItemArray.Any(Function(v) Not String.IsNullOrWhiteSpace(v.ToString))).CopyToDataTable, out_dt_Customers.Clone)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign MissingColumns">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:List(x:String)">[MissingColumns]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:List(x:String)">[in_RequiredColumns.Split(","c).Select(Function(c) c.Trim).Where(Function(c) c &lt;&gt; String.Empty AndAlso Not out_dt_Customers.Columns.Contains(c)).ToList]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[MissingColumns.Count &gt; 0]" DisplayName="If mandatory columns are missing">
+      <If.Then>
+        <Sequence DisplayName="Then">
+          <Throw DisplayName="Throw (missing columns)" Exception="[New Exception(&quot;Customer input file is missing mandatory column(s): &quot; + String.Join(&quot;, &quot;, MissingColumns))]" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:LogMessage DisplayName="Log Message (Input loaded)" Level="Info" Message="[&quot;Loaded &quot; + out_dt_Customers.Rows.Count.ToString + &quot; customer record(s) from '&quot; + Path.GetFileName(in_FilePath) + &quot;'.&quot;]" />
+  </Sequence>
+</Activity>

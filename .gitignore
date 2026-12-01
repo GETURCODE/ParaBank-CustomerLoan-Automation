@@ -1,0 +1,16 @@
+# Local UiPath cache and generated files
+.local/
+
+# Generated execution output
+Data/Output/
+Data/Temp/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

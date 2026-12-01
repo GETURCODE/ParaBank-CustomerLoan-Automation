@@ -1,0 +1,537 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Customer record to be processed." Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants, selectors and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property sap2010:Annotation.AnnotationText="Collector for values produced while processing (report data)." Name="in_TransactionResult" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Process_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Process" sap2010:Annotation.AnnotationText="One transaction = one customer request (user stories 1-9).&#xA;Business outcomes are written to in_TransactionResult step by step; because it is a reference type,&#xA;the values captured before a failure are still available to SetTransactionStatus for the operator report.">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="ui:Browser" Name="ParaBankBrowser" />
+      <Variable x:TypeArguments="x:String" Name="ExceptionScreenshot" />
+      <Variable x:TypeArguments="x:Decimal" Name="InitialDeposit" />
+      <Variable x:TypeArguments="x:String" Name="NormalizedDOB" />
+      <Variable x:TypeArguments="x:String" Name="DataWarnings" />
+      <Variable x:TypeArguments="x:Decimal" Name="LoanAmountUSD" />
+      <Variable x:TypeArguments="x:Decimal" Name="DownPaymentUSD" />
+      <Variable x:TypeArguments="x:Decimal" Name="UsdToEurRate" />
+      <Variable x:TypeArguments="x:String" Name="RegistrationStatus" />
+      <Variable x:TypeArguments="x:Boolean" Name="IsLoggedIn" />
+      <Variable x:TypeArguments="x:String" Name="NewAccountNumber" />
+      <Variable x:TypeArguments="x:String" Name="FundingAccountNumber" />
+      <Variable x:TypeArguments="x:Decimal" Name="OpeningBalanceUSD" />
+      <Variable x:TypeArguments="x:String" Name="LoanStatus" />
+      <Variable x:TypeArguments="x:String" Name="LoanAccountNumber" />
+      <Variable x:TypeArguments="x:String" Name="LoanProvider" />
+      <Variable x:TypeArguments="x:String" Name="LoanRemarks" />
+      <Variable x:TypeArguments="x:String" Name="CustomerReportFile" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log Message (Process start)" Level="Info" Message="[&quot;Processing customer '&quot; + in_TransactionItem(&quot;Username&quot;).ToString.Trim + &quot;'.&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Check_CustomerDataQuality (warnings only)" UnSafe="False" WorkflowFileName="Common\Data\Check_CustomerDataQuality.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataRow" x:Key="in_CustomerRecord">[in_TransactionItem]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+        <OutArgument x:TypeArguments="x:Decimal" x:Key="out_InitialDeposit">[InitialDeposit]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_NormalizedDOB">[NormalizedDOB]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_DataWarnings">[DataWarnings]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign DisplayName="Assign TransactionResult(NormalizedDOB)">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[in_TransactionResult("NormalizedDOB")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[NormalizedDOB]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign TransactionResult(DataWarnings)">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[in_TransactionResult("DataWarnings")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[DataWarnings]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Checkpoint - Data quality checked">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LastCompletedStep")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Data quality checked"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign LoanAmountUSD">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Decimal">[LoanAmountUSD]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Decimal">[Decimal.Parse(in_Config("LoanAmountUSD").ToString, CultureInfo.InvariantCulture)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign DownPaymentUSD">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Decimal">[DownPaymentUSD]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Decimal">[Math.Round(InitialDeposit * Decimal.Parse(in_Config("DownPaymentPercent").ToString, CultureInfo.InvariantCulture) / 100D, 2)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign UsdToEurRate">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Decimal">[UsdToEurRate]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Decimal">[CDec(in_Config("Runtime_UsdToEurRate"))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign TransactionResult(InitialDepositUSD)">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[in_TransactionResult("InitialDepositUSD")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[InitialDeposit.ToString("0.00", CultureInfo.InvariantCulture)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign TransactionResult(LoanAmountUSD)">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LoanAmountUSD")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[LoanAmountUSD.ToString("0.00", CultureInfo.InvariantCulture)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign TransactionResult(DownPaymentUSD)">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[in_TransactionResult("DownPaymentUSD")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[DownPaymentUSD.ToString("0.00", CultureInfo.InvariantCulture)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <TryCatch DisplayName="Try customer journey" sap2010:Annotation.AnnotationText="Any exception (business or system) logs the customer out and closes the browser before being re-thrown,&#xA;so stories 8/9 hold even on failure. The exception type is preserved for SetTransactionStatus.">
+      <TryCatch.Try>
+        <Sequence DisplayName="Customer journey on ParaBank">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_LaunchBrowser (story 1)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_LaunchBrowser.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <OutArgument x:TypeArguments="ui:Browser" x:Key="out_Browser">[ParaBankBrowser]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign DisplayName="Checkpoint - Browser launched">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LastCompletedStep")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["Browser launched"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_RegisterCustomer (stories 2-3)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_RegisterCustomer.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[ParaBankBrowser]</InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <InArgument x:TypeArguments="sd:DataRow" x:Key="in_Customer">[in_TransactionItem]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_RegistrationStatus">[RegistrationStatus]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <If Condition="[RegistrationStatus = &quot;UsernameExists&quot;]" DisplayName="If username already exists (idempotent re-run)" sap2010:Annotation.AnnotationText="Makes the process re-runnable: a customer registered in a previous run (or a retried transaction) logs in instead of failing.">
+            <If.Then>
+              <Sequence DisplayName="Then">
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_Login (existing customer)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_Login.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[ParaBankBrowser]</InArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Username">[in_TransactionItem("Username").ToString.Trim]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_Password">[in_TransactionItem("Password").ToString]</InArgument>
+                    <OutArgument x:TypeArguments="x:Boolean" x:Key="out_IsLoggedIn">[IsLoggedIn]</OutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <If Condition="[Not IsLoggedIn]" DisplayName="If login with supplied credentials failed">
+                  <If.Then>
+                    <Sequence DisplayName="Then">
+                      <Throw DisplayName="Throw BRE (username owned by another customer)" Exception="[New BusinessRuleException(&quot;Username '&quot; + in_TransactionItem(&quot;Username&quot;).ToString.Trim + &quot;' is already registered on ParaBank with different credentials.&quot;)]" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+                <Assign DisplayName="Assign RegistrationStatus">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[RegistrationStatus]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["Already registered - logged in"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Then>
+          </If>
+          <Assign DisplayName="Assign TransactionResult(RegistrationStatus)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("RegistrationStatus")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[RegistrationStatus]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Checkpoint - Customer registered">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LastCompletedStep")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["Customer registered"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_OpenNewAccount (story 4)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_OpenNewAccount.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[ParaBankBrowser]</InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_AccountType">[in_TransactionItem("Account Type").ToString]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_NewAccountNumber">[NewAccountNumber]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_FundingAccountNumber">[FundingAccountNumber]</OutArgument>
+              <OutArgument x:TypeArguments="x:Decimal" x:Key="out_OpeningBalanceUSD">[OpeningBalanceUSD]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign DisplayName="Assign TransactionResult(NewAccountNumber)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("NewAccountNumber")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[NewAccountNumber]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign TransactionResult(FundingAccount)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("FundingAccount")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[FundingAccountNumber]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign TransactionResult(OpeningBalanceUSD)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("OpeningBalanceUSD")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[OpeningBalanceUSD.ToString("0.00", CultureInfo.InvariantCulture)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign TransactionResult(OpeningBalanceEUR)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("OpeningBalanceEUR")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[Math.Round(OpeningBalanceUSD * UsdToEurRate, 2).ToString("0.00", CultureInfo.InvariantCulture)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Checkpoint - New account opened">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LastCompletedStep")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["New account opened"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[InitialDeposit &lt;= 0]" DisplayName="If down payment cannot be calculated" sap2010:Annotation.AnnotationText="The only input that cannot be 'entered and left to ParaBank': the down payment is derived from the initial deposit.&#xA;Everything ParaBank could accept has already been submitted, so the customer is registered and has the new account.">
+            <If.Then>
+              <Sequence DisplayName="Then">
+                <Throw DisplayName="Throw BRE (down payment cannot be calculated)" Exception="[New BusinessRuleException(&quot;Loan not requested: Initial Deposit is missing or invalid ('&quot; + in_TransactionItem(&quot;Initial Deposit&quot;).ToString.Trim + &quot;'), so the &quot; + in_Config(&quot;DownPaymentPercent&quot;).ToString + &quot;% down payment cannot be calculated. Customer registered and account &quot; + NewAccountNumber + &quot; opened.&quot;)]" />
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_RequestLoan (stories 5-6)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_RequestLoan.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[ParaBankBrowser]</InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_LoanAmountUSD">[LoanAmountUSD]</InArgument>
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_DownPaymentUSD">[DownPaymentUSD]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_FromAccountNumber">[NewAccountNumber]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_LoanStatus">[LoanStatus]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_LoanAccountNumber">[LoanAccountNumber]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_LoanProvider">[LoanProvider]</OutArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_LoanRemarks">[LoanRemarks]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign DisplayName="Assign TransactionResult(LoanStatus)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LoanStatus")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[LoanStatus]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign TransactionResult(LoanAccountNumber)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LoanAccountNumber")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[LoanAccountNumber]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign TransactionResult(LoanProvider)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LoanProvider")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[LoanProvider]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign TransactionResult(LoanRemarks)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LoanRemarks")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[LoanRemarks]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign TransactionResult(LoanAmountEUR)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LoanAmountEUR")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[Math.Round(LoanAmountUSD * UsdToEurRate, 2).ToString("0.00", CultureInfo.InvariantCulture)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign TransactionResult(DownPaymentEUR)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("DownPaymentEUR")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[Math.Round(DownPaymentUSD * UsdToEurRate, 2).ToString("0.00", CultureInfo.InvariantCulture)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Checkpoint - Loan requested">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LastCompletedStep")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["Loan requested"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Generate_CustomerOperationsReport (story 7)" UnSafe="False" WorkflowFileName="Common\Reporting\Generate_CustomerOperationsReport.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <InArgument x:TypeArguments="sd:DataRow" x:Key="in_TransactionItem">[in_TransactionItem]</InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_TransactionResult">[in_TransactionResult]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_ReportFilePath">[CustomerReportFile]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign DisplayName="Assign TransactionResult(CustomerReportFile)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("CustomerReportFile")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[CustomerReportFile]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Checkpoint - EUR report generated">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LastCompletedStep")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["EUR report generated"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_Logout (story 8)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_Logout.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[ParaBankBrowser]</InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_CloseBrowser (story 9)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_CloseBrowser.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[ParaBankBrowser]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign DisplayName="Checkpoint - Logged out and browser closed">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[in_TransactionResult("LastCompletedStep")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["Logged out and browser closed"]</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exProcess" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Handle Exception">
+              <ui:LogMessage DisplayName="Log Message (Journey interrupted)" Level="Warn" Message="[&quot;Customer journey interrupted after step '&quot; + If(in_TransactionResult.ContainsKey(&quot;LastCompletedStep&quot;), in_TransactionResult(&quot;LastCompletedStep&quot;), &quot;-&quot;) + &quot;': &quot; + exProcess.Message.TrimEnd(&quot;.&quot;c) + &quot;. Cleaning up the browser session.&quot;]" />
+              <TryCatch DisplayName="Try capture evidence (before cleanup)" sap2010:Annotation.AnnotationText="Evidence first: the page is captured while the browser still shows the error (business or system),&#xA;then the session is cleaned up. SetTransactionStatus reuses this screenshot.">
+                <TryCatch.Try>
+                  <Sequence DisplayName="Try">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke TakeScreenshot (ParaBank page, before cleanup)" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[in_Config("ExScreenshotsFolderPath").ToString]</InArgument>
+                        <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath">[ExceptionScreenshot]</InOutArgument>
+                        <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[ParaBankBrowser]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_ActivateSelector">[in_Config("Sel_Page_Body").ToString]</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <Assign DisplayName="Assign TransactionResult(ExceptionScreenshot)">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[in_TransactionResult("ExceptionScreenshot")]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[ExceptionScreenshot]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:LogMessage DisplayName="Log Message (Exception screenshot)" Level="Info" Message="[&quot;Exception screenshot of the ParaBank page saved: &quot; + ExceptionScreenshot]" />
+                  </Sequence>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exScreenshot" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Handle Exception">
+                        <ui:LogMessage DisplayName="Log Message (Screenshot failed)" Level="Warn" Message="[&quot;Exception screenshot could not be taken: &quot; + exScreenshot.Message]" />
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+              <TryCatch DisplayName="Try best-effort cleanup">
+                <TryCatch.Try>
+                  <Sequence DisplayName="Try">
+                    <If Condition="[ParaBankBrowser IsNot Nothing]" DisplayName="If a browser was opened">
+                      <If.Then>
+                        <Sequence DisplayName="Then">
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_Logout (cleanup)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_Logout.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[ParaBankBrowser]</InArgument>
+                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_CloseBrowser (cleanup)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_CloseBrowser.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[ParaBankBrowser]</InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                        </Sequence>
+                      </If.Then>
+                    </If>
+                  </Sequence>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exCleanup" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Handle Exception">
+                        <ui:LogMessage DisplayName="Log Message (Cleanup failed)" Level="Warn" Message="[&quot;Browser cleanup failed: &quot; + exCleanup.Message + &quot;. CloseAllApplications will handle it.&quot;]" />
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+              <Rethrow DisplayName="Rethrow (keep original exception type for REFramework)" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:LogMessage DisplayName="Log Message (Process end)" Level="Info" Message="[&quot;Customer '&quot; + in_TransactionItem(&quot;Username&quot;).ToString.Trim + &quot;' processed. Account &quot; + NewAccountNumber + &quot;, loan &quot; + LoanStatus + &quot;.&quot;]" />
+  </Sequence>
+</Activity>

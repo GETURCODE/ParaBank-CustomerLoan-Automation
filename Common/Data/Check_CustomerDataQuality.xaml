@@ -1,0 +1,368 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Check_CustomerDataQuality" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Customer record (transaction item)." Name="in_CustomerRecord" Type="InArgument(sd:DataRow)" />
+    <x:Property sap2010:Annotation.AnnotationText="Process configuration dictionary." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property sap2010:Annotation.AnnotationText="Parsed initial deposit (USD); 0 when missing or invalid." Name="out_InitialDeposit" Type="OutArgument(x:Decimal)" />
+    <x:Property sap2010:Annotation.AnnotationText="DOB as yyyy-MM-dd, empty when invalid." Name="out_NormalizedDOB" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Data quality remarks (logged as warnings, written to the report)." Name="out_DataWarnings" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Check_CustomerDataQuality_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Check Customer Data Quality" sap2010:Annotation.AnnotationText="Non-blocking data quality check. Nothing here stops a customer: the data is always entered into ParaBank and&#xA;only errors returned by the application become Business Rule Exceptions. Findings are logged as warnings and reported to the operator.&#xA;Also normalises DOB and parses the initial deposit for the down payment calculation. Patterns and formats come from Config.">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:List(x:String)" Name="ValidationWarnings" />
+      <Variable x:TypeArguments="s:String[]" Name="MandatoryFields" />
+      <Variable x:TypeArguments="x:String" Name="FieldValue" />
+      <Variable x:TypeArguments="s:DateTime" Name="DateOfBirth" />
+    </Sequence.Variables>
+    <Assign DisplayName="Assign ValidationWarnings = New List(Of String)">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:List(x:String)">[ValidationWarnings]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign out_InitialDeposit = 0D">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Decimal">[out_InitialDeposit]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Decimal">[0D]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign out_NormalizedDOB = String.Empty">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_NormalizedDOB]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign MandatoryFields">
+      <Assign.To>
+        <OutArgument x:TypeArguments="s:String[]">[MandatoryFields]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="s:String[]">[in_Config("MandatoryFields").ToString.Split({","c}, StringSplitOptions.RemoveEmptyEntries).Select(Function(f) f.Trim).ToArray]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each expected field" Values="[MandatoryFields]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="FieldName" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body">
+            <If Condition="[Not in_CustomerRecord.Table.Columns.Contains(FieldName) OrElse String.IsNullOrWhiteSpace(in_CustomerRecord(FieldName).ToString)]" DisplayName="If expected field is empty">
+              <If.Then>
+                <Sequence DisplayName="Then">
+                  <InvokeMethod DisplayName="Add warning - field missing" MethodName="Add">
+                    <InvokeMethod.TargetObject>
+                      <InArgument x:TypeArguments="scg:List(x:String)">[ValidationWarnings]</InArgument>
+                    </InvokeMethod.TargetObject>
+                    <InArgument x:TypeArguments="x:String">[FieldName + " is missing"]</InArgument>
+                  </InvokeMethod>
+                </Sequence>
+              </If.Then>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <Sequence DisplayName="Format checks">
+      <Assign DisplayName="Assign FieldValue (Zip Code)">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[FieldValue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_CustomerRecord("Zip Code").ToString.Trim]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[FieldValue &lt;&gt; String.Empty AndAlso Not Regex.IsMatch(FieldValue, in_Config(&quot;ZipCodePattern&quot;).ToString)]" DisplayName="If Zip Code format invalid">
+        <If.Then>
+          <Sequence DisplayName="Then">
+            <InvokeMethod DisplayName="Add warning - invalid ZIP" MethodName="Add">
+              <InvokeMethod.TargetObject>
+                <InArgument x:TypeArguments="scg:List(x:String)">[ValidationWarnings]</InArgument>
+              </InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="x:String">["Zip Code '" + FieldValue + "' is not a valid US ZIP code"]</InArgument>
+            </InvokeMethod>
+          </Sequence>
+        </If.Then>
+      </If>
+      <Assign DisplayName="Assign FieldValue (SSN)">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[FieldValue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_CustomerRecord("SSN").ToString.Trim]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[FieldValue &lt;&gt; String.Empty AndAlso Not Regex.IsMatch(FieldValue, in_Config(&quot;SSNPattern&quot;).ToString)]" DisplayName="If SSN format unusual" sap2010:Annotation.AnnotationText="SSN value is deliberately not written to the message (PII).">
+        <If.Then>
+          <Sequence DisplayName="Then">
+            <InvokeMethod DisplayName="Add warning - SSN format" MethodName="Add">
+              <InvokeMethod.TargetObject>
+                <InArgument x:TypeArguments="scg:List(x:String)">[ValidationWarnings]</InArgument>
+              </InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="x:String">["SSN format is unusual"]</InArgument>
+            </InvokeMethod>
+          </Sequence>
+        </If.Then>
+      </If>
+      <Assign DisplayName="Assign FieldValue (Initial Deposit)">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[FieldValue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_CustomerRecord("Initial Deposit").ToString.Trim]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[FieldValue &lt;&gt; String.Empty AndAlso Regex.IsMatch(FieldValue, in_Config(&quot;AmountPattern&quot;).ToString)]" DisplayName="If deposit is a valid amount" sap2010:Annotation.AnnotationText="out_InitialDeposit stays 0 when missing/invalid; Process.xaml raises the business exception at the loan step,&#xA;because only the down payment calculation depends on it.">
+        <If.Then>
+          <Sequence DisplayName="Then">
+            <Assign DisplayName="Assign out_InitialDeposit">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Decimal">[out_InitialDeposit]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Decimal">[Decimal.Parse(FieldValue, CultureInfo.InvariantCulture)]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence DisplayName="Else">
+            <If Condition="[FieldValue &lt;&gt; String.Empty]" DisplayName="If deposit present but not numeric">
+              <If.Then>
+                <Sequence DisplayName="Then">
+                  <InvokeMethod DisplayName="Add warning - deposit not numeric" MethodName="Add">
+                    <InvokeMethod.TargetObject>
+                      <InArgument x:TypeArguments="scg:List(x:String)">[ValidationWarnings]</InArgument>
+                    </InvokeMethod.TargetObject>
+                    <InArgument x:TypeArguments="x:String">["Initial Deposit '" + FieldValue + "' is not a valid amount"]</InArgument>
+                  </InvokeMethod>
+                </Sequence>
+              </If.Then>
+            </If>
+          </Sequence>
+        </If.Else>
+      </If>
+    </Sequence>
+    <Sequence DisplayName="Report-only checks">
+      <Assign DisplayName="Assign FieldValue (Phone)">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[FieldValue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_CustomerRecord("Phone Number").ToString.Trim]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[FieldValue &lt;&gt; String.Empty AndAlso Not Regex.IsMatch(FieldValue, in_Config(&quot;PhonePattern&quot;).ToString)]" DisplayName="If phone format unusual">
+        <If.Then>
+          <Sequence DisplayName="Then">
+            <InvokeMethod DisplayName="Add warning - phone format" MethodName="Add">
+              <InvokeMethod.TargetObject>
+                <InArgument x:TypeArguments="scg:List(x:String)">[ValidationWarnings]</InArgument>
+              </InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="x:String">["Phone number format is unusual"]</InArgument>
+            </InvokeMethod>
+          </Sequence>
+        </If.Then>
+      </If>
+      <Assign DisplayName="Assign FieldValue (DOB)">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[FieldValue]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[in_CustomerRecord("DOB").ToString.Trim]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <If Condition="[FieldValue = String.Empty]" DisplayName="If DOB missing">
+        <If.Then>
+          <Sequence DisplayName="Then">
+            <InvokeMethod DisplayName="Add warning - DOB missing" MethodName="Add">
+              <InvokeMethod.TargetObject>
+                <InArgument x:TypeArguments="scg:List(x:String)">[ValidationWarnings]</InArgument>
+              </InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="x:String">["DOB not provided"]</InArgument>
+            </InvokeMethod>
+          </Sequence>
+        </If.Then>
+        <If.Else>
+          <Sequence DisplayName="Else">
+            <TryCatch DisplayName="Try parse DOB (accepted formats from Config)">
+              <TryCatch.Try>
+                <Sequence DisplayName="Try">
+                  <Assign DisplayName="Assign DateOfBirth">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="s:DateTime">[DateOfBirth]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="s:DateTime">[DateTime.ParseExact(FieldValue, in_Config("DOB_AcceptedFormats").ToString.Split("|"c), CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces)]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Assign out_NormalizedDOB">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[out_NormalizedDOB]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[DateOfBirth.ToString("yyyy-MM-dd")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[DateOfBirth &gt; Today]" DisplayName="If DOB in future">
+                    <If.Then>
+                      <Sequence DisplayName="Then">
+                        <InvokeMethod DisplayName="Add warning - DOB in future" MethodName="Add">
+                          <InvokeMethod.TargetObject>
+                            <InArgument x:TypeArguments="scg:List(x:String)">[ValidationWarnings]</InArgument>
+                          </InvokeMethod.TargetObject>
+                          <InArgument x:TypeArguments="x:String">["DOB is in the future"]</InArgument>
+                        </InvokeMethod>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:FormatException">
+                  <ActivityAction x:TypeArguments="s:FormatException">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:FormatException" Name="exFormat" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Handle FormatException">
+                      <InvokeMethod DisplayName="Add warning - DOB invalid" MethodName="Add">
+                        <InvokeMethod.TargetObject>
+                          <InArgument x:TypeArguments="scg:List(x:String)">[ValidationWarnings]</InArgument>
+                        </InvokeMethod.TargetObject>
+                        <InArgument x:TypeArguments="x:String">["DOB '" + FieldValue + "' is not a valid calendar date"]</InArgument>
+                      </InvokeMethod>
+                    </Sequence>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+          </Sequence>
+        </If.Else>
+      </If>
+    </Sequence>
+    <Assign DisplayName="Assign out_DataWarnings">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_DataWarnings]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[String.Join("; ", ValidationWarnings)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[ValidationWarnings.Count &gt; 0]" DisplayName="If warnings found">
+      <If.Then>
+        <Sequence DisplayName="Then">
+          <ui:LogMessage DisplayName="Log Message (Data quality warnings)" Level="Warn" Message="[&quot;Data quality warnings for '&quot; + in_CustomerRecord(&quot;Username&quot;).ToString.Trim + &quot;': &quot; + out_DataWarnings + &quot;. Data is still submitted; ParaBank decides whether it is accepted.&quot;]" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else">
+          <ui:LogMessage DisplayName="Log Message (Data clean)" Level="Info" Message="[&quot;No data quality remarks for '&quot; + in_CustomerRecord(&quot;Username&quot;).ToString.Trim + &quot;'.&quot;]" />
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

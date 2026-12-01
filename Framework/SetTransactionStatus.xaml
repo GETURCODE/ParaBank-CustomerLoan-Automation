@@ -1,0 +1,489 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="SetTransactionStatus" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Business exception raised by Process (if any)." Name="in_BusinessException" Type="InArgument(ui:BusinessRuleException)" />
+    <x:Property sap2010:Annotation.AnnotationText="Customer full name." Name="in_TransactionField1" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Customer username." Name="in_TransactionField2" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Transaction identifier." Name="in_TransactionID" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="System exception raised by Process (if any)." Name="in_SystemException" Type="InArgument(s:Exception)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants, selectors and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property sap2010:Annotation.AnnotationText="Customer record." Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
+    <x:Property sap2010:Annotation.AnnotationText="Values captured while processing." Name="in_TransactionResult" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property sap2010:Annotation.AnnotationText="Retry counter for the current transaction." Name="io_RetryNumber" Type="InOutArgument(x:Int32)" />
+    <x:Property sap2010:Annotation.AnnotationText="Sequential counter of transaction items." Name="io_TransactionNumber" Type="InOutArgument(x:Int32)" />
+    <x:Property sap2010:Annotation.AnnotationText="Counter of consecutive system exceptions." Name="io_ConsecutiveSystemExceptions" Type="InOutArgument(x:Int32)" />
+    <x:Property sap2010:Annotation.AnnotationText="Operator report table." Name="io_dt_OperatorReport" Type="InOutArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>SetTransactionStatus_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Set Transaction Status" sap2010:Annotation.AnnotationText="Sets the outcome of the transaction (Success / Business / System exception), writes structured log fields,&#xA;updates the operator report and manages retries.">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="FinalStatus" />
+      <Variable x:TypeArguments="x:String" Name="ExceptionDetails" Default="[&quot;&quot;]" />
+      <Variable x:TypeArguments="x:String" Name="ScreenshotPath" Default="[&quot;&quot;]" />
+    </Sequence.Variables>
+    <If Condition="[in_BusinessException Is Nothing AndAlso in_SystemException Is Nothing]" DisplayName="If transaction successful">
+      <If.Then>
+        <Sequence DisplayName="Success">
+          <Assign DisplayName="Assign FinalStatus = &quot;Successful&quot;">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[FinalStatus]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["Successful"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:AddLogFields DisplayName="Add transaction log fields (Success)">
+            <ui:AddLogFields.Fields>
+              <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionStatus">["Success"]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="logF_BusinessProcessName">[in_Config("logF_BusinessProcessName").ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionNumber">[io_TransactionNumber.ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionID">[in_TransactionID]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionField1">[in_TransactionField1]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionField2">[in_TransactionField2]</InArgument>
+            </ui:AddLogFields.Fields>
+          </ui:AddLogFields>
+          <ui:LogMessage DisplayName="Log Message (Success)" Level="Info" Message="[in_Config(&quot;LogMessage_Success&quot;).ToString]" />
+          <ui:RemoveLogFields DisplayName="Remove transaction log fields (Success)">
+            <ui:RemoveLogFields.Fields>
+              <scg:List x:TypeArguments="InArgument(x:String)" Capacity="6">
+                <InArgument x:TypeArguments="x:String">logF_TransactionStatus</InArgument>
+                <InArgument x:TypeArguments="x:String">logF_BusinessProcessName</InArgument>
+                <InArgument x:TypeArguments="x:String">logF_TransactionNumber</InArgument>
+                <InArgument x:TypeArguments="x:String">logF_TransactionID</InArgument>
+                <InArgument x:TypeArguments="x:String">logF_TransactionField1</InArgument>
+                <InArgument x:TypeArguments="x:String">logF_TransactionField2</InArgument>
+              </scg:List>
+            </ui:RemoveLogFields.Fields>
+          </ui:RemoveLogFields>
+          <TryCatch DisplayName="Try update operator report (Success)" sap2010:Annotation.AnnotationText="Reporting must never change the transaction outcome - failures are logged only.">
+            <TryCatch.Try>
+              <Sequence DisplayName="Try">
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Update_OperatorReport (Success)" UnSafe="False" WorkflowFileName="Common\Reporting\Update_OperatorReport.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                    <InArgument x:TypeArguments="sd:DataRow" x:Key="in_TransactionItem">[in_TransactionItem]</InArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_TransactionResult">[in_TransactionResult]</InArgument>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_TransactionNumber">[io_TransactionNumber]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_TransactionStatus">[FinalStatus]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_ExceptionDetails">[ExceptionDetails]</InArgument>
+                    <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_OperatorReport">[io_dt_OperatorReport]</InOutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exReport" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Handle Exception">
+                    <ui:LogMessage DisplayName="Log Message (Report update failed - Success)" Level="Error" Message="[&quot;Operator report could not be updated: &quot; + exReport.Message]" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+          <Assign DisplayName="Reset retry counter (Success)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[io_RetryNumber]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Next transaction (Success)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[io_TransactionNumber]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[io_TransactionNumber + 1]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Reset consecutive exceptions (Success)">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[io_ConsecutiveSystemExceptions]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <If Condition="[in_BusinessException IsNot Nothing]" DisplayName="If Business Exception">
+          <If.Then>
+            <Sequence DisplayName="Business Exception" sap2010:Annotation.AnnotationText="Business exceptions are not retried: the data has to be corrected at source.">
+              <Assign DisplayName="Assign FinalStatus = &quot;Business Exception&quot;">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[FinalStatus]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["Business Exception"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign ExceptionDetails (BRE message)">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[ExceptionDetails]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[in_BusinessException.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:AddLogFields DisplayName="Add transaction log fields (BRE)">
+                <ui:AddLogFields.Fields>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionStatus">["BusinessException"]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_BusinessProcessName">[in_Config("logF_BusinessProcessName").ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionNumber">[io_TransactionNumber.ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionID">[in_TransactionID]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionField1">[in_TransactionField1]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionField2">[in_TransactionField2]</InArgument>
+                </ui:AddLogFields.Fields>
+              </ui:AddLogFields>
+              <ui:LogMessage DisplayName="Log Message (Business Rule Exception)" Level="Error" Message="[in_Config(&quot;LogMessage_BusinessRuleException&quot;).ToString + &quot; &quot; + in_BusinessException.Message]" />
+              <ui:RemoveLogFields DisplayName="Remove transaction log fields (BRE)">
+                <ui:RemoveLogFields.Fields>
+                  <scg:List x:TypeArguments="InArgument(x:String)" Capacity="6">
+                    <InArgument x:TypeArguments="x:String">logF_TransactionStatus</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_BusinessProcessName</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_TransactionNumber</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_TransactionID</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_TransactionField1</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_TransactionField2</InArgument>
+                  </scg:List>
+                </ui:RemoveLogFields.Fields>
+              </ui:RemoveLogFields>
+              <TryCatch DisplayName="Try update operator report (BRE)" sap2010:Annotation.AnnotationText="Reporting must never change the transaction outcome - failures are logged only.">
+                <TryCatch.Try>
+                  <Sequence DisplayName="Try">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Update_OperatorReport (BRE)" UnSafe="False" WorkflowFileName="Common\Reporting\Update_OperatorReport.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                        <InArgument x:TypeArguments="sd:DataRow" x:Key="in_TransactionItem">[in_TransactionItem]</InArgument>
+                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_TransactionResult">[in_TransactionResult]</InArgument>
+                        <InArgument x:TypeArguments="x:Int32" x:Key="in_TransactionNumber">[io_TransactionNumber]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_TransactionStatus">[FinalStatus]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="in_ExceptionDetails">[ExceptionDetails]</InArgument>
+                        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_OperatorReport">[io_dt_OperatorReport]</InOutArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </Sequence>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exReport" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Handle Exception">
+                        <ui:LogMessage DisplayName="Log Message (Report update failed - BRE)" Level="Error" Message="[&quot;Operator report could not be updated: &quot; + exReport.Message]" />
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+              <Assign DisplayName="Reset retry counter (BRE)">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[io_RetryNumber]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Next transaction (BRE)">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[io_TransactionNumber]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[io_TransactionNumber + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Reset consecutive exceptions (BRE)">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[io_ConsecutiveSystemExceptions]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </If.Then>
+          <If.Else>
+            <Sequence DisplayName="System Exception" sap2010:Annotation.AnnotationText="System exceptions are retried up to MaxRetryNumber from a clean state (screenshot, close/kill apps, back to Initialization).">
+              <Assign DisplayName="Assign FinalStatus = &quot;System Exception&quot;">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[FinalStatus]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["System Exception"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign ExceptionDetails (SE type and message)">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[ExceptionDetails]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[in_SystemException.GetType.Name + ": " + in_SystemException.Message + " (Source: " + in_SystemException.Source + ")"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign io_ConsecutiveSystemExceptions">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[io_ConsecutiveSystemExceptions]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[io_ConsecutiveSystemExceptions + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:AddLogFields DisplayName="Add transaction log fields (SE)">
+                <ui:AddLogFields.Fields>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionStatus">["SystemException"]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_BusinessProcessName">[in_Config("logF_BusinessProcessName").ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionNumber">[io_TransactionNumber.ToString]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionID">[in_TransactionID]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionField1">[in_TransactionField1]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="logF_TransactionField2">[in_TransactionField2]</InArgument>
+                </ui:AddLogFields.Fields>
+              </ui:AddLogFields>
+              <ui:LogMessage DisplayName="Log Message (System Exception)" Level="Error" Message="[in_Config(&quot;LogMessage_ApplicationException&quot;).ToString + &quot; &quot; + ExceptionDetails]" />
+              <ui:RemoveLogFields DisplayName="Remove transaction log fields (SE)">
+                <ui:RemoveLogFields.Fields>
+                  <scg:List x:TypeArguments="InArgument(x:String)" Capacity="6">
+                    <InArgument x:TypeArguments="x:String">logF_TransactionStatus</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_BusinessProcessName</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_TransactionNumber</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_TransactionID</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_TransactionField1</InArgument>
+                    <InArgument x:TypeArguments="x:String">logF_TransactionField2</InArgument>
+                  </scg:List>
+                </ui:RemoveLogFields.Fields>
+              </ui:RemoveLogFields>
+              <If Condition="[in_TransactionResult IsNot Nothing AndAlso in_TransactionResult.ContainsKey(&quot;ExceptionScreenshot&quot;)]" DisplayName="If Process already captured the browser" sap2010:Annotation.AnnotationText="Errors inside the customer journey are captured by Process.xaml while the browser is still open.&#xA;A full-screen capture here covers failures outside the browser (e.g. reporting, framework).">
+                <If.Then>
+                  <Sequence DisplayName="Then">
+                    <ui:LogMessage DisplayName="Log Message (Screenshot from Process)" Level="Info" Message="[&quot;Exception screenshot (taken in Process before browser cleanup): &quot; + in_TransactionResult(&quot;ExceptionScreenshot&quot;)]" />
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Else">
+                    <TryCatch DisplayName="Try taking screenshot">
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Try">
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke TakeScreenshot (full screen)" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[in_Config("ExScreenshotsFolderPath").ToString]</InArgument>
+                              <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath">[ScreenshotPath]</InOutArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                          <ui:LogMessage DisplayName="Log Message (Screenshot)" Level="Info" Message="[&quot;Exception screenshot saved: &quot; + ScreenshotPath]" />
+                          <If Condition="[in_TransactionResult IsNot Nothing]" DisplayName="If result collector exists">
+                            <If.Then>
+                              <Sequence DisplayName="Then">
+                                <Assign DisplayName="Assign TransactionResult(ExceptionScreenshot)">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[in_TransactionResult("ExceptionScreenshot")]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[ScreenshotPath]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                              </Sequence>
+                            </If.Then>
+                          </If>
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exScreenshot" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Handle Exception">
+                              <ui:LogMessage DisplayName="Log Message (Screenshot failed)" Level="Warn" Message="[&quot;Screenshot could not be taken: &quot; + exScreenshot.Message]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+                  </Sequence>
+                </If.Else>
+              </If>
+              <TryCatch DisplayName="Try closing applications">
+                <TryCatch.Try>
+                  <Sequence DisplayName="Try">
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke CloseAllApplications" UnSafe="False" WorkflowFileName="Framework\CloseAllApplications.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </Sequence>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exClose" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Handle Exception">
+                        <ui:LogMessage DisplayName="Log Message (Close failed)" Level="Warn" Message="[&quot;CloseAllApplications failed (&quot; + exClose.Message + &quot;). Killing processes.&quot;]" />
+                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke KillAllProcesses" UnSafe="False" WorkflowFileName="Framework\KillAllProcesses.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                          </ui:InvokeWorkflowFile.Arguments>
+                        </ui:InvokeWorkflowFile>
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+              <If Condition="[io_RetryNumber &gt;= CInt(in_Config(&quot;MaxRetryNumber&quot;))]" DisplayName="If this is the final attempt">
+                <If.Then>
+                  <Sequence DisplayName="Then">
+                    <TryCatch DisplayName="Try update operator report (SE final attempt)" sap2010:Annotation.AnnotationText="Reporting must never change the transaction outcome - failures are logged only.">
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Try">
+                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Update_OperatorReport (SE final attempt)" UnSafe="False" WorkflowFileName="Common\Reporting\Update_OperatorReport.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                              <InArgument x:TypeArguments="sd:DataRow" x:Key="in_TransactionItem">[in_TransactionItem]</InArgument>
+                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_TransactionResult">[in_TransactionResult]</InArgument>
+                              <InArgument x:TypeArguments="x:Int32" x:Key="in_TransactionNumber">[io_TransactionNumber]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_TransactionStatus">[FinalStatus]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_ExceptionDetails">[ExceptionDetails]</InArgument>
+                              <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_OperatorReport">[io_dt_OperatorReport]</InOutArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exReport" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Handle Exception">
+                              <ui:LogMessage DisplayName="Log Message (Report update failed - SE final attempt)" Level="Error" Message="[&quot;Operator report could not be updated: &quot; + exReport.Message]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Else">
+                    <ui:LogMessage DisplayName="Log Message (Report deferred)" Level="Trace" Message="[&quot;Transaction will be retried - operator report row is written only for the final attempt.&quot;]" />
+                  </Sequence>
+                </If.Else>
+              </If>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke RetryCurrentTransaction" UnSafe="False" WorkflowFileName="Framework\RetryCurrentTransaction.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                  <InOutArgument x:TypeArguments="x:Int32" x:Key="io_RetryNumber">[io_RetryNumber]</InOutArgument>
+                  <InOutArgument x:TypeArguments="x:Int32" x:Key="io_TransactionNumber">[io_TransactionNumber]</InOutArgument>
+                  <InArgument x:TypeArguments="s:Exception" x:Key="in_SystemException">[in_SystemException]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+          </If.Else>
+        </If>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

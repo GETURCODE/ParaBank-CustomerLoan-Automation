@@ -1,0 +1,283 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ParaBank_OpenNewAccount" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Browser session opened by ParaBank_LaunchBrowser.xaml." Name="in_Browser" Type="InArgument(ui:Browser)" />
+    <x:Property sap2010:Annotation.AnnotationText="Process configuration (Settings, Constants, Selectors and Orchestrator assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property sap2010:Annotation.AnnotationText="CHECKING | SAVINGS (from input file)." Name="in_AccountType" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Number of the newly opened account." Name="out_NewAccountNumber" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Existing account used to fund the opening deposit." Name="out_FundingAccountNumber" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Balance of the new account right after opening." Name="out_OpeningBalanceUSD" Type="OutArgument(x:Decimal)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ParaBank_OpenNewAccount_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ParaBank - Open New Account" sap2010:Annotation.AnnotationText="User story 4: open a new account via 'Open New Account'.&#xA;The default (first) existing account funds the new account; ParaBank transfers the minimum opening deposit.&#xA;Returns the new account number and the opening balance read from the Account Activity page.">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="FundingAccountsText" />
+      <Variable x:TypeArguments="x:String" Name="BalanceText" />
+    </Sequence.Variables>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ParaBank_NavigateToMenu (Open New Account)" UnSafe="False" WorkflowFileName="ParaBank\ParaBank_NavigateToMenu.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="ui:Browser" x:Key="in_Browser">[in_Browser]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_MenuSelectorKey">["Sel_Menu_OpenNewAccount"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_PageReadySelectorKey">["Sel_OpenAccount_Type"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_PageName">["Open New Account"]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" DisplayName="Attach Browser - ParaBank open account" Browser="[in_Browser]">
+      <ui:BrowserScope.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <TryCatch DisplayName="Try select account type" sap2010:Annotation.AnnotationText="The type comes straight from the input file; if ParaBank's list does not contain it, the application rejected the data -&gt; business exception.">
+              <TryCatch.Try>
+                <Sequence DisplayName="Try">
+                  <ui:SelectItem DisplayName="Select Item 'Account Type'" Item="[in_AccountType.Trim.ToUpper]">
+                    <ui:SelectItem.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="[in_Config(&quot;Sel_OpenAccount_Type&quot;).ToString]" WaitForReady="COMPLETE" TimeoutMS="[CInt(in_Config(&quot;DefaultTimeoutMS&quot;))]" />
+                    </ui:SelectItem.Target>
+                  </ui:SelectItem>
+                </Sequence>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception">
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exAccountType" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Handle Exception">
+                      <Throw DisplayName="Throw BRE (account type not offered)" Exception="[New BusinessRuleException(&quot;ParaBank does not offer account type '&quot; + in_AccountType.Trim + &quot;' (&quot; + exAccountType.Message + &quot;)&quot;)]" />
+                    </Sequence>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+            <ui:RetryScope DisplayName="Retry Scope - wait for funding accounts (AJAX)" NumberOfRetries="[CInt(in_Config(&quot;UiRetryCount&quot;))]" RetryInterval="[TimeSpan.FromMilliseconds(CDbl(in_Config(&quot;UiRetryIntervalMS&quot;)))]" sap2010:Annotation.AnnotationText="The 'From account' list is populated asynchronously after the page loads.">
+              <ui:RetryScope.ActivityBody>
+                <ActivityAction>
+                  <Sequence DisplayName="Action">
+                    <ui:GetAttribute Attribute="innertext" DisplayName="Get Attribute 'innertext' (funding accounts)">
+                      <ui:GetAttribute.Result>
+                        <OutArgument x:TypeArguments="x:String">[FundingAccountsText]</OutArgument>
+                      </ui:GetAttribute.Result>
+                      <ui:GetAttribute.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="[in_Config(&quot;Sel_OpenAccount_FromAccount&quot;).ToString]" WaitForReady="COMPLETE" TimeoutMS="[CInt(in_Config(&quot;DefaultTimeoutMS&quot;))]" />
+                      </ui:GetAttribute.Target>
+                    </ui:GetAttribute>
+                    <If Condition="[String.IsNullOrWhiteSpace(FundingAccountsText)]" DisplayName="If funding account list is empty">
+                      <If.Then>
+                        <Sequence DisplayName="Then">
+                          <Throw DisplayName="Throw (list not loaded)" Exception="[New Exception(&quot;Funding account list is not loaded yet.&quot;)]" />
+                        </Sequence>
+                      </If.Then>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ui:RetryScope.ActivityBody>
+              <ui:RetryScope.Condition>
+                <ActivityFunc x:TypeArguments="x:Boolean" />
+              </ui:RetryScope.Condition>
+            </ui:RetryScope>
+            <ui:GetValue DisplayName="Get Text 'From account' (selected funding account)">
+              <ui:GetValue.Value>
+                <OutArgument x:TypeArguments="x:String">[out_FundingAccountNumber]</OutArgument>
+              </ui:GetValue.Value>
+              <ui:GetValue.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="[in_Config(&quot;Sel_OpenAccount_FromAccount&quot;).ToString]" WaitForReady="COMPLETE" TimeoutMS="[CInt(in_Config(&quot;DefaultTimeoutMS&quot;))]" />
+              </ui:GetValue.Target>
+            </ui:GetValue>
+            <Assign DisplayName="Trim funding account number">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[out_FundingAccountNumber]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[out_FundingAccountNumber.Trim]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:Click ClickType="CLICK_SINGLE" DisplayName="Click 'Open New Account' button" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="True">
+              <ui:Click.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="[in_Config(&quot;Sel_OpenAccount_SubmitButton&quot;).ToString]" WaitForReady="COMPLETE" TimeoutMS="[CInt(in_Config(&quot;DefaultTimeoutMS&quot;))]" />
+              </ui:Click.Target>
+            </ui:Click>
+            <ui:WaitUiElementAppear DisplayName="Wait 'Account Opened' result" WaitActive="False" WaitVisible="True">
+              <ui:WaitUiElementAppear.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="[in_Config(&quot;Sel_OpenAccount_NewAccountId&quot;).ToString]" WaitForReady="COMPLETE" TimeoutMS="[CInt(in_Config(&quot;DefaultTimeoutMS&quot;))]" />
+              </ui:WaitUiElementAppear.Target>
+            </ui:WaitUiElementAppear>
+            <ui:RetryScope DisplayName="Retry Scope - read new account number" NumberOfRetries="[CInt(in_Config(&quot;UiRetryCount&quot;))]" RetryInterval="[TimeSpan.FromMilliseconds(CDbl(in_Config(&quot;UiRetryIntervalMS&quot;)))]">
+              <ui:RetryScope.ActivityBody>
+                <ActivityAction>
+                  <Sequence DisplayName="Action">
+                    <ui:GetValue DisplayName="Get Text 'New account number'">
+                      <ui:GetValue.Value>
+                        <OutArgument x:TypeArguments="x:String">[out_NewAccountNumber]</OutArgument>
+                      </ui:GetValue.Value>
+                      <ui:GetValue.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="[in_Config(&quot;Sel_OpenAccount_NewAccountId&quot;).ToString]" WaitForReady="COMPLETE" TimeoutMS="[CInt(in_Config(&quot;DefaultTimeoutMS&quot;))]" />
+                      </ui:GetValue.Target>
+                    </ui:GetValue>
+                    <If Condition="[String.IsNullOrWhiteSpace(out_NewAccountNumber)]" DisplayName="If account number is empty">
+                      <If.Then>
+                        <Sequence DisplayName="Then">
+                          <Throw DisplayName="Throw (number not rendered)" Exception="[New Exception(&quot;New account number is not rendered yet.&quot;)]" />
+                        </Sequence>
+                      </If.Then>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ui:RetryScope.ActivityBody>
+              <ui:RetryScope.Condition>
+                <ActivityFunc x:TypeArguments="x:Boolean" />
+              </ui:RetryScope.Condition>
+            </ui:RetryScope>
+            <Assign DisplayName="Assign out_NewAccountNumber">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[out_NewAccountNumber]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[out_NewAccountNumber.Trim]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:LogMessage DisplayName="Log Message (Account opened)" Level="Info" Message="[&quot;New &quot; + in_AccountType.Trim.ToUpper + &quot; account &quot; + out_NewAccountNumber + &quot; opened (funded from account &quot; + out_FundingAccountNumber + &quot;).&quot;]" />
+            <ui:Click ClickType="CLICK_SINGLE" DisplayName="Click new account number (Account Activity)" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="True">
+              <ui:Click.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="[in_Config(&quot;Sel_OpenAccount_NewAccountId&quot;).ToString]" WaitForReady="COMPLETE" TimeoutMS="[CInt(in_Config(&quot;DefaultTimeoutMS&quot;))]" />
+              </ui:Click.Target>
+            </ui:Click>
+            <ui:WaitUiElementAppear DisplayName="Wait Account Activity page" WaitActive="False" WaitVisible="True">
+              <ui:WaitUiElementAppear.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="[in_Config(&quot;Sel_Activity_Balance&quot;).ToString]" WaitForReady="COMPLETE" TimeoutMS="[CInt(in_Config(&quot;DefaultTimeoutMS&quot;))]" />
+              </ui:WaitUiElementAppear.Target>
+            </ui:WaitUiElementAppear>
+            <ui:RetryScope DisplayName="Retry Scope - read opening balance" NumberOfRetries="[CInt(in_Config(&quot;UiRetryCount&quot;))]" RetryInterval="[TimeSpan.FromMilliseconds(CDbl(in_Config(&quot;UiRetryIntervalMS&quot;)))]">
+              <ui:RetryScope.ActivityBody>
+                <ActivityAction>
+                  <Sequence DisplayName="Action">
+                    <ui:GetValue DisplayName="Get Text 'Balance'">
+                      <ui:GetValue.Value>
+                        <OutArgument x:TypeArguments="x:String">[BalanceText]</OutArgument>
+                      </ui:GetValue.Value>
+                      <ui:GetValue.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="[in_Config(&quot;Sel_Activity_Balance&quot;).ToString]" WaitForReady="COMPLETE" TimeoutMS="[CInt(in_Config(&quot;DefaultTimeoutMS&quot;))]" />
+                      </ui:GetValue.Target>
+                    </ui:GetValue>
+                    <Assign DisplayName="Assign out_OpeningBalanceUSD">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Decimal">[out_OpeningBalanceUSD]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Decimal">[Decimal.Parse(BalanceText.Trim, NumberStyles.Currency, CultureInfo.GetCultureInfo("en-US"))]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </ActivityAction>
+              </ui:RetryScope.ActivityBody>
+              <ui:RetryScope.Condition>
+                <ActivityFunc x:TypeArguments="x:Boolean" />
+              </ui:RetryScope.Condition>
+            </ui:RetryScope>
+            <ui:LogMessage DisplayName="Log Message (Opening balance)" Level="Info" Message="[&quot;Opening balance of account &quot; + out_NewAccountNumber + &quot;: USD &quot; + out_OpeningBalanceUSD.ToString(&quot;N2&quot;, CultureInfo.InvariantCulture)]" />
+          </Sequence>
+        </ActivityAction>
+      </ui:BrowserScope.Body>
+    </ui:BrowserScope>
+  </Sequence>
+</Activity>
